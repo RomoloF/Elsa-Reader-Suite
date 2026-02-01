@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Elsa Reader Pro (Enhanced Side Panel)",
+  "version": "2.0",
+  "description": "🎙️ Lettura vocale avanzata con design moderno e animazioni fluide",
+  "permissions": ["activeTab", "scripting", "contextMenus", "storage", "downloads", "sidePanel"],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "action": {
+    "default_title": "🎙️ Apri Elsa Reader Pro"
+  }
+}

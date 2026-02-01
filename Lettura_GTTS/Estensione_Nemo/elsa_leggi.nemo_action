@@ -1,0 +1,8 @@
+[Nemo Action]
+Name=Elsa: Leggi questo file
+Comment=Invia il file al server Elsa
+Exec=python3 /home/romolo/Scrivania/gemini-corrector/Estensione_Nemo/elsa_nemo_gui.py leggi %F
+Icon-Name=audio-x-generic
+Selection=S
+Extensions=pdf;txt;docx;mb;md;
+Quote=double

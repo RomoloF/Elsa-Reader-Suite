@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    /* ===== FONTS E VARIABILI ===== */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --secondary: #8b5cf6;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --dark: #1f2937;
+      --light: #f9fafb;
+      --border: #e5e7eb;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient-hover: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      width: 280px;
+      background: linear-gradient(135deg, #f6f8fb 0%, #e9ecef 100%);
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      background: var(--gradient);
+      color: white;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(-20px, -20px) rotate(180deg); }
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      backdrop-filter: blur(10px);
+    }
+
+    .logo-text {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .logo-badge {
+      background: rgba(255,255,255,0.2);
+      padding: 2px 6px;
+      border-radius: 8px;
+      font-size: 9px;
+      font-weight: 600;
+      backdrop-filter: blur(10px);
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .container {
+      padding: 16px;
+    }
+
+    /* ===== LOADER COMPATTO ===== */
+    .loader-container {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 12px 0;
+      padding: 16px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .loader-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gradient);
+      animation: loading 2s ease-in-out infinite;
+    }
+
+    @keyframes loading {
+      0% { transform: translateX(-100%); }
+      50% { transform: translateX(0); }
+      100% { transform: translateX(100%); }
+    }
+
+    .compact-loader {
+      width: 32px;
+      height: 32px;
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .loader-ring {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border: 2px solid var(--border);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .loader-ring:nth-child(2) {
+      border-color: var(--primary);
+      animation-delay: 0.5s;
+    }
+
+    .loader-ring:nth-child(3) {
+      border-color: var(--secondary);
+      animation-delay: 1s;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.8); opacity: 0; }
+      50% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(0.8); opacity: 0; }
+    }
+
+    .loader-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--dark);
+      text-align: center;
+    }
+
+    /* ===== BOTTONI COMPATTI ===== */
+    .btn {
+      width: 100%;
+      padding: 10px 14px;
+      margin: 6px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-transform: none;
+      letter-spacing: 0.2px;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .btn:active::before {
+      width: 200px;
+      height: 200px;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: white;
+      box-shadow: 0 2px 8px 0 rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--gradient-hover);
+      box-shadow: 0 4px 12px 0 rgba(99, 102, 241, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: white;
+      box-shadow: 0 2px 8px 0 rgba(139, 92, 246, 0.3);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+      box-shadow: 0 2px 8px 0 rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      color: white;
+      box-shadow: 0 2px 8px 0 rgba(245, 158, 11, 0.3);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+      box-shadow: 0 2px 8px 0 rgba(239, 68, 68, 0.3);
+    }
+
+    /* ===== CONTROLLI RIGA ===== */
+    .controls-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 8px 0;
+    }
+
+    .btn-small {
+      padding: 8px 10px;
+      font-size: 11px;
+    }
+
+    /* ===== SETTINGS COMPATTO ===== */
+    .settings-card {
+      background: white;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px 0;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .settings-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .settings-group {
+      margin-bottom: 10px;
+    }
+
+    .settings-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .settings-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+
+    .settings-select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      font-size: 11px;
+      background: white;
+      color: var(--dark);
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .settings-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.1);
+    }
+
+    /* ===== VOLUME COMPATTO ===== */
+    .volume-container {
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      border-radius: 8px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      margin-top: 8px;
+    }
+
+    .volume-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .volume-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .volume-value {
+      background: var(--primary);
+      color: white;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      min-width: 30px;
+      text-align: center;
+    }
+
+    .volume-slider {
+      width: 100%;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      outline: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+    }
+
+    .volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--primary);
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(99, 102, 241, 0.3);
+      transition: all 0.2s;
+    }
+
+    .volume-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+    }
+
+    /* ===== STATUS BOX COMPATTO ===== */
+    .status-box {
+      background: white;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 12px 0;
+      border: 1px solid var(--border);
+      display: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .status-box.success {
+      border-color: var(--success);
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    }
+
+    .status-box.error {
+      border-color: var(--danger);
+      background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+    }
+
+    .status-box.processing {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    }
+
+    .status-icon {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 6px;
+      font-size: 10px;
+      color: white;
+    }
+
+    .status-box.success .status-icon {
+      background: var(--success);
+    }
+
+    .status-box.error .status-icon {
+      background: var(--danger);
+    }
+
+    .status-box.processing .status-icon {
+      background: var(--primary);
+    }
+
+    .status-text {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    /* ===== FILE INPUT ===== */
+    .file-input-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .file-input {
+      position: absolute;
+      left: -9999px;
+    }
+
+    /* ===== ANIMAZIONI ===== */
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-in {
+      animation: slideInUp 0.3s ease-out;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-content">
+      <div class="logo">
+        <div class="logo-icon">🎙️</div>
+        <div class="logo-text">Elsa</div>
+      </div>
+      <div class="logo-badge">PRO</div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+    <!-- LOADER COMPATTO -->
+    <div id="loader" class="loader-container animate-in">
+      <div class="compact-loader">
+        <div class="loader-ring"></div>
+        <div class="loader-ring"></div>
+        <div class="loader-ring"></div>
+      </div>
+      <div class="loader-text">Elaborazione...</div>
+    </div>
+    
+    <!-- BOTTONI PRINCIPALI -->
+    <button id="readBtn" class="btn btn-primary animate-in">
+      <span>🎯</span>
+      <span>Leggi Pagina</span>
+    </button>
+
+    <div class="file-input-wrapper">
+      <input type="file" id="pdfInput" class="file-input" accept=".pdf,.txt,.docx,.mb,.md">
+      <button id="pdfBtn" class="btn btn-secondary animate-in">
+        <span>📄</span>
+        <span>Carica File</span>
+      </button>
+    </div>
+
+    <button id="downloadBtn" class="btn btn-success animate-in">
+      <span>💾</span>
+      <span>Salva Audio</span>
+    </button>
+    
+    <!-- CONTROLLI -->
+    <div class="controls-row animate-in">
+      <button id="backBtn" class="btn btn-small btn-warning">
+        <span>⏪</span>
+        <span>10s</span>
+      </button>
+      <button id="fwdBtn" class="btn btn-small btn-warning">
+        <span>10s</span>
+        <span>⏩</span>
+      </button>
+    </div>
+
+    <div class="controls-row animate-in">
+      <button id="pauseBtn" class="btn btn-small btn-primary">
+        <span>⏸️</span>
+        <span>Pausa</span>
+      </button>
+      <button id="stopBtn" class="btn btn-small btn-danger">
+        <span>⏹️</span>
+        <span>Stop</span>
+      </button>
+    </div>
+
+    <!-- SETTINGS CARD -->
+    <div class="settings-card animate-in">
+      <div class="settings-title">
+        <span>⚙️</span>
+        <span>Impostazioni</span>
+      </div>
+      
+      <div class="settings-group">
+        <label class="settings-label">Modalità Voce</label>
+        <select id="modeSelect" class="settings-select">
+          <option value="offline">🎙️ Offline (Paola)</option>
+          <option value="online">☁️ Online (Google)</option>
+        </select>
+      </div>
+
+      <div class="settings-group">
+        <label class="settings-label">Velocità</label>
+        <select id="speedSelect" class="settings-select">
+          <option value="0.5">🐌 0.5x</option>
+          <option value="0.8">🚶 0.8x</option>
+          <option value="1.0" selected>🚶‍♂️ 1.0x</option>
+          <option value="1.2">🏃 1.2x</option>
+          <option value="1.5">🏃‍♂️ 1.5x</option>
+          <option value="2.0">🚀 2.0x</option>
+        </select>
+      </div>
+
+      <div class="volume-container">
+        <div class="volume-header">
+          <label class="volume-label">
+            <span>🔊</span>
+            <span>Volume</span>
+          </label>
+          <span class="volume-value" id="volValue">100%</span>
+        </div>
+        <input type="range" id="volSlider" class="volume-slider" min="0" max="100" value="100">
+      </div>
+    </div>
+
+    <!-- STATUS BOX -->
+    <div id="status" class="status-box">
+      <span class="status-icon">✓</span>
+      <span class="status-text">Pronto</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

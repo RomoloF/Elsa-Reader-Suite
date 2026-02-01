@@ -1,0 +1,8 @@
+[Nemo Action]
+Name=Elsa: Organizza questa cartella
+Comment=Ordina file in sottocartelle
+Exec=python3 /home/romolo/Scrivania/gemini-corrector/Estensione_Nemo/elsa_nemo_gui.py organizza %P
+Icon-Name=folder-ordered
+Selection=none
+Extensions=any;
+Quote=double

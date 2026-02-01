@@ -1,0 +1,8 @@
+[Nemo Action]
+Name=Elsa: Converti in MP3
+Comment=Genera un file MP3
+Exec=python3 /home/romolo/Scrivania/gemini-corrector/Estensione_Nemo/elsa_nemo_gui.py converti_mp3 %F
+Icon-Name=audio-x-generic
+Selection=S
+Extensions=pdf;txt;docx;mb;md;
+Quote=double

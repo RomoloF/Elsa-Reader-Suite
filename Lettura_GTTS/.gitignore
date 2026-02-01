@@ -1,0 +1,9 @@
+# Elsa Reader GitIgnore
+*.log
+*.mp3
+*.wav
+/piper/piper/
+__pycache__/
+.venv/
+.DS_Store
+EOF

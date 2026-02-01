@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Exec=/home/romolo/Scrivania/gemini-corrector/Lettura_GTTS/start_elsa_pro.sh
+Hidden=false
+NoDisplay=false
+X-GNOME-Autostart-enabled=true
+Name=Elsa Reader Server
+Comment=Avvia il server vocale per l'estensione Chrome Elsa

@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Elsa Reader Pro",
+  "version": "2.0",
+  "description": "🎙️ Lettura vocale avanzata con design moderno e animazioni fluide",
+  "permissions": ["activeTab", "scripting", "contextMenus", "storage", "downloads"],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "🎙️ Elsa Reader Pro"
+  }
+}
